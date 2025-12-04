@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'assignment6.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -7,116 +7,74 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        centerTitle: true,
-        backgroundColor: Colors.blueGrey[200],
-        foregroundColor: Colors.white,
-        title: Text("Homepage"),
-        actions: [
-          IconButton(onPressed: () {}, icon: Icon(Icons.settings)),
-          IconButton(onPressed: () {}, icon: Icon(Icons.logout)),
-        ],
-      ),
-
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {},
-        child: Icon(Icons.add),
-      ),
-
-      drawer: NavigationDrawer(
+      body: Stack(
         children: [
-          DrawerHeader(
-            child: UserAccountsDrawerHeader(
-              accountName: Text("rimi"),
-              accountEmail: Text("rimi@gmail.com"),
+          // Background image
+          Positioned.fill(
+            child: Image.asset("images/flutter.jpg", fit: BoxFit.cover),
+          ),
+
+          SafeArea(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(height: 40),
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 25),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text("Let's enjoy the", style: TextStyle(fontSize: 28, color: Colors.white)),
+                      SizedBox(height: 6),
+                      Text("Beautiful", style: TextStyle(fontSize: 38, color: Colors.white, fontWeight: FontWeight.bold)),
+                      Text("World", style: TextStyle(fontSize: 38, color: Colors.white, fontWeight: FontWeight.bold)),
+                    ],
+                  ),
+                ),
+                const Spacer(),
+
+                // Bottom buttons
+                Container(
+                  padding: const EdgeInsets.all(25),
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: Colors.black.withOpacity(0.6),
+                    borderRadius: const BorderRadius.only(topLeft: Radius.circular(40), topRight: Radius.circular(40)),
+                  ),
+                  child: Column(
+                    children: [
+                      _button("Sign In", Colors.tealAccent.shade400, Colors.black, () {}),
+                      const SizedBox(height: 12),
+                      _button("Create an account", Colors.deepOrangeAccent, Colors.black, () {}),
+                      const SizedBox(height: 15),
+                      GestureDetector(
+                        onTap: () => Navigator.push(
+                            context, MaterialPageRoute(builder: (_) => const Assignment6())),
+                        child: const Text("Skip", style: TextStyle(color: Colors.white70, fontSize: 16)),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ),
-          ListTile(
-            onTap: () {},
-            leading: Icon(Icons.home),
-            title: Text("Home"),
-          ),
-          ListTile(
-            onTap: () {},
-            leading: Icon(Icons.person),
-            title: Text("Profile"),
-          ),
         ],
       ),
+    );
+  }
 
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(10.0),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-
-              // Left Side Image
-              Expanded(
-                flex: 1,
-                child: Image.asset(
-                  'assets/images/wallpaper.png',
-                  height: 400,
-                  fit: BoxFit.fill,
-                ),
-              ),
-
-              SizedBox(width: 20),
-
-              // Right Side Text & Buttons
-              Expanded(
-                flex: 1,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-
-                    Text(
-                      "Hello, Welcome to our project!!",
-                      style: GoogleFonts.lobster(
-                        textStyle: TextStyle(
-                          fontSize: 30,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-
-                    SizedBox(height: 20),
-
-                    ElevatedButton(
-                      onPressed: () {},
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.blueGrey,
-                        foregroundColor: Colors.white,
-                        fixedSize: Size(100, 20),
-                      ),
-                      child: Text("Click"),
-                    ),
-
-                    SizedBox(height: 20),
-
-                    TextButton(
-                      onPressed: () {},
-                      style: TextButton.styleFrom(
-                        backgroundColor: Colors.brown,
-                        foregroundColor: Colors.white,
-                        fixedSize: Size(100, 20),
-                        shape: ContinuousRectangleBorder(),
-                      ),
-                      child: Text("Hello"),
-                    ),
-
-                    SizedBox(height: 20),
-
-                    OutlinedButton(
-                      onPressed: () {},
-                      child: Text("OutlinedButton"),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+  // Button widget
+  Widget _button(String text, Color bg, Color textColor, VoidCallback onTap) {
+    return SizedBox(
+      width: double.infinity,
+      child: ElevatedButton(
+        onPressed: onTap,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: bg,
+          padding: const EdgeInsets.symmetric(vertical: 15),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         ),
+        child: Text(text, style: TextStyle(color: textColor, fontSize: 18)),
       ),
     );
   }
