@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'assignment6.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'profile_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -7,74 +8,101 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Stack(
+      appBar: AppBar(
+        centerTitle: true,
+        backgroundColor: const Color(0xFFB39DDB), // Light lavender
+        foregroundColor: Colors.white,
+        title: const Text("Home Page"),
+        actions: const [
+          Icon(Icons.settings),
+          SizedBox(width: 10),
+          Icon(Icons.logout),
+          SizedBox(width: 10),
+        ],
+      ),
+
+      drawer: NavigationDrawer(
         children: [
-          // Background image
-          Positioned.fill(
-            child: Image.asset("images/flutter.jpg", fit: BoxFit.cover),
-          ),
-
-          SafeArea(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(height: 40),
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 25),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text("Let's enjoy the", style: TextStyle(fontSize: 28, color: Colors.white)),
-                      SizedBox(height: 6),
-                      Text("Beautiful", style: TextStyle(fontSize: 38, color: Colors.white, fontWeight: FontWeight.bold)),
-                      Text("World", style: TextStyle(fontSize: 38, color: Colors.white, fontWeight: FontWeight.bold)),
-                    ],
-                  ),
-                ),
-                const Spacer(),
-
-                // Bottom buttons
-                Container(
-                  padding: const EdgeInsets.all(25),
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    color: Colors.black.withOpacity(0.6),
-                    borderRadius: const BorderRadius.only(topLeft: Radius.circular(40), topRight: Radius.circular(40)),
-                  ),
-                  child: Column(
-                    children: [
-                      _button("Sign In", Colors.tealAccent.shade400, Colors.black, () {}),
-                      const SizedBox(height: 12),
-                      _button("Create an account", Colors.deepOrangeAccent, Colors.black, () {}),
-                      const SizedBox(height: 15),
-                      GestureDetector(
-                        onTap: () => Navigator.push(
-                            context, MaterialPageRoute(builder: (_) => const Assignment6())),
-                        child: const Text("Skip", style: TextStyle(color: Colors.white70, fontSize: 16)),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+          const DrawerHeader(
+            child: UserAccountsDrawerHeader(
+              accountName: Text("User Name"),
+              accountEmail: Text("rimisadia18@gmail.com"), // your email
             ),
+          ),
+          ListTile(
+            onTap: () {
+              Navigator.pop(context);
+            },
+            leading: Icon(Icons.home, color: Color(0xFF9575CD)),
+            title: const Text("Home"),
+          ),
+          ListTile(
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const ProfilePage()),
+              );
+            },
+            leading: Icon(Icons.person, color: Color(0xFF9575CD)),
+            title: const Text("Profile"),
           ),
         ],
       ),
-    );
-  }
 
-  // Button widget
-  Widget _button(String text, Color bg, Color textColor, VoidCallback onTap) {
-    return SizedBox(
-      width: double.infinity,
-      child: ElevatedButton(
-        onPressed: onTap,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: bg,
-          padding: const EdgeInsets.symmetric(vertical: 15),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            const SizedBox(height: 20),
+            Text(
+              "Warm greetings! Thanks for visiting my page.",
+              textAlign: TextAlign.center,
+              style: GoogleFonts.roboto(
+                fontSize: 28,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            // Elevated Button
+            ElevatedButton(
+              onPressed: () {},
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFFEDE7F6), // very light lavender
+                foregroundColor: Colors.black,
+                fixedSize: const Size(120, 45),
+              ),
+              child: const Text("Press"),
+            ),
+
+            const SizedBox(height: 20),
+
+            // Text Button
+            TextButton(
+              onPressed: () {},
+              style: TextButton.styleFrom(
+                backgroundColor: const Color(0xFFF3E5F5), // soft lilac
+                foregroundColor: Colors.black,
+                fixedSize: const Size(120, 45),
+              ),
+              child: const Text("Tap Me"),
+            ),
+
+            const SizedBox(height: 20),
+
+            // Outlined Button
+            OutlinedButton(
+              onPressed: () {},
+              style: OutlinedButton.styleFrom(
+                side: const BorderSide(color: Color(0xFF9575CD)), // soft purple border
+              ),
+              child: const Text("More Options"),
+            ),
+
+            const SizedBox(height: 20),
+          ],
         ),
-        child: Text(text, style: TextStyle(color: textColor, fontSize: 18)),
       ),
     );
   }
