@@ -4,12 +4,14 @@ import 'package:google_fonts/google_fonts.dart';
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
 
+  static const Color babyPink = Color(0xFFFFC0CB);
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        backgroundColor: const Color(0xFFB39DDB), // Light lavender
+        backgroundColor: babyPink,
         foregroundColor: Colors.white,
         title: const Text("Profile"),
       ),
@@ -18,8 +20,9 @@ class ProfilePage extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const CircleAvatar(
-              radius: 40,
-              backgroundColor: Color(0xFFD1C4E9), // Light soft purple
+              radius: 44,
+              backgroundColor: Color(0xFFFFE6F0), // very light baby pink
+              child: Icon(Icons.person, size: 40, color: Color(0xFFD81B60)),
             ),
             const SizedBox(height: 15),
             Text(
@@ -33,16 +36,17 @@ class ProfilePage extends StatelessWidget {
             Text(
               "Basic details and account overview.",
               style: GoogleFonts.roboto(
-                color: Colors.black54,
+                color: const Color.fromARGB(137, 209, 110, 110),
               ),
             ),
             const SizedBox(height: 20),
             ElevatedButton(
               onPressed: () {},
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFEDE7F6), // Very light purple-grey
-                foregroundColor: Colors.black,
+                backgroundColor: const Color(0xFFFFEBF0),
+                foregroundColor: const Color.fromARGB(255, 146, 55, 55),
                 fixedSize: const Size(150, 45),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
               child: const Text("Update Info"),
             )

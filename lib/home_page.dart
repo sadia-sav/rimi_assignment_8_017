@@ -1,18 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:project_rimi/converter_page.dart';
 import 'profile_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
+
+  static const Color babyPink = Color(0xFFFFC0CB);
+  static const Color babyPinkAccent = Color(0xFFFFB6C1);
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        backgroundColor: const Color(0xFFB39DDB), // Light lavender
+        backgroundColor: babyPink,
         foregroundColor: Colors.white,
-        title: const Text("Home Page"),
+        title: const Text("Welcome"),
         actions: const [
           Icon(Icons.settings),
           SizedBox(width: 10),
@@ -25,15 +29,15 @@ class HomePage extends StatelessWidget {
         children: [
           const DrawerHeader(
             child: UserAccountsDrawerHeader(
-              accountName: Text("User Name"),
-              accountEmail: Text("rimisadia18@gmail.com"), // your email
+              accountName: Text("Rimi Sadia"),
+              accountEmail: Text("rimisadia18@gmail.com"),
             ),
           ),
           ListTile(
             onTap: () {
               Navigator.pop(context);
             },
-            leading: Icon(Icons.home, color: Color(0xFF9575CD)),
+            leading: const Icon(Icons.home, color: babyPinkAccent),
             title: const Text("Home"),
           ),
           ListTile(
@@ -44,8 +48,19 @@ class HomePage extends StatelessWidget {
                 MaterialPageRoute(builder: (context) => const ProfilePage()),
               );
             },
-            leading: Icon(Icons.person, color: Color(0xFF9575CD)),
+            leading: const Icon(Icons.person, color: babyPinkAccent),
             title: const Text("Profile"),
+          ),
+          ListTile(
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const ConverterPage()),
+              );
+            },
+            leading: const Icon(Icons.currency_exchange, color: babyPinkAccent),
+            title: const Text("Converter"),
           ),
         ],
       ),
@@ -55,11 +70,12 @@ class HomePage extends StatelessWidget {
           children: [
             const SizedBox(height: 20),
             Text(
-              "Warm greetings! Thanks for visiting my page.",
+              "Happy you're here! Feel free to look around",
               textAlign: TextAlign.center,
               style: GoogleFonts.roboto(
-                fontSize: 28,
+                fontSize: 26,
                 fontWeight: FontWeight.w600,
+                color: Colors.black87,
               ),
             ),
 
@@ -69,11 +85,12 @@ class HomePage extends StatelessWidget {
             ElevatedButton(
               onPressed: () {},
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFEDE7F6), // very light lavender
+                backgroundColor: const Color(0xFFFFEBF0), // very light baby pink
                 foregroundColor: Colors.black,
                 fixedSize: const Size(120, 45),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
-              child: const Text("Press"),
+              child: const Text("Explore"),
             ),
 
             const SizedBox(height: 20),
@@ -82,11 +99,12 @@ class HomePage extends StatelessWidget {
             TextButton(
               onPressed: () {},
               style: TextButton.styleFrom(
-                backgroundColor: const Color(0xFFF3E5F5), // soft lilac
+                backgroundColor: const Color(0xFFFFF0F4),
                 foregroundColor: Colors.black,
                 fixedSize: const Size(120, 45),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
-              child: const Text("Tap Me"),
+              child: const Text("Let's Go"),
             ),
 
             const SizedBox(height: 20),
@@ -95,9 +113,10 @@ class HomePage extends StatelessWidget {
             OutlinedButton(
               onPressed: () {},
               style: OutlinedButton.styleFrom(
-                side: const BorderSide(color: Color(0xFF9575CD)), // soft purple border
+                side: const BorderSide(color: babyPinkAccent),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
-              child: const Text("More Options"),
+              child: const Text("More"),
             ),
 
             const SizedBox(height: 20),
